@@ -1,0 +1,42 @@
+{"v": 1, "kind": "header", "journal_id": "planetary-demo-full", "schema_version": "0.3", "time_unit": "cycles", "created": "2026-12-22T00:30:00Z"}
+{"v": 1, "id": "m001", "ts": "2026-12-21T20:00:00Z", "session": "s-a", "type": "fact", "span": {"back": 3, "fwd": 0}, "weight": "x", "status": "ring", "cycles": 0, "idle": 0, "n": 4, "mass": 0, "refs": [], "payload": {"text": "сварка инвертором при 12В просаживает дугу"}}
+{"v": 1, "id": "m002", "ts": "2026-12-21T20:01:00Z", "session": "s-a", "type": "fact", "span": {"back": 1, "fwd": 0}, "weight": "x", "status": "ring", "cycles": 0, "idle": 0, "n": 4, "mass": 0, "refs": [], "payload": {"text": "неподтверждённая гипотеза о шуме кабеля"}}
+{"v": 1, "id": "e001", "type": "confirmation", "refs": ["m001"], "context": "ctx-svarka", "mass_add": 3}
+{"v": 1, "id": "e002", "type": "confirmation", "refs": ["m001"], "context": "ctx-svarka", "mass_add": 2}
+{"v": 1, "id": "e003", "type": "confirmation", "refs": ["m001"], "context": "ctx-svarka", "mass_add": 2}
+{"v": 1, "id": "e004", "type": "confirmation", "refs": ["m001"], "context": "ctx-svarka", "mass_add": 2}
+{"v": 1, "id": "e005", "type": "confirmation", "refs": ["m001"], "context": "ctx-svarka", "mass_add": 2}
+{"v": 1, "id": "t001", "type": "tick"}
+{"v": 1, "id": "t002", "type": "tick"}
+{"v": 1, "id": "t003", "type": "tick"}
+{"v": 1, "id": "t004", "type": "tick"}
+{"v": 1, "id": "e006", "type": "emission", "refs": ["m001"], "mass_transfer": {"from": "m001", "to": "entropy", "amount": 5}, "payload": "перевод: инвертор 12В любит короткую дугу"}
+{"v": 1, "id": "e007", "type": "emission", "refs": ["m001"], "mass_transfer": {"from": "m001", "to": "entropy", "amount": 3}, "payload": "перевод: просадка лечится подбором частоты ШИМ"}
+{"v": 1, "id": "e008", "type": "materialization", "refs": ["e006"], "child": "m010", "trigger": {"session": "s-a", "same_session_as_emission": true}, "judge": {"model": "observer", "confidence": 0.9}, "reason": "эхо той же сессии"}
+{"v": 1, "id": "e009", "type": "materialization", "refs": ["e006"], "child": "m015", "trigger": {"session": "s-b", "same_session_as_emission": false}, "judge": {"model": "observer", "confidence": 0.82}, "reason": "payload совпал с внешним входом в новом окне"}
+{"v": 1, "id": "e010", "type": "materialization", "refs": ["e007"], "child": "m016", "trigger": {"session": "s-c", "same_session_as_emission": false}, "judge": {"model": "observer", "confidence": 0.3}, "reason": "слабая подтяжка"}
+{"v": 1, "id": "e011", "type": "hypercollapse", "refs": ["m001"], "note": "неизвестный тип — forward-compat"}
+{"v": 1, "id": "m001", "ts": "2026-12-21T20:10:00Z", "session": "s-a", "type": "fact", "status": "ring", "cycles": 0, "idle": 0, "n": 4, "mass": 0, "refs": [], "payload": {"text": "дубль id"}}
+{not valid json,,, ой
+{"v": 1, "id": "e012", "type": "confirmation", "refs": ["m001"], "context": "ctx-svarka", "mass_add": 12}
+{"v": 1, "id": "e013", "type": "confirmation", "refs": ["m001"], "context": "ctx-svarka", "mass_add": 12}
+{"v": 1, "id": "e014", "type": "confirmation", "refs": ["m001"], "context": "ctx-svarka", "mass_add": 12}
+{"v": 1, "id": "e015", "type": "split", "refs": ["m002"], "w": 2, "shards": ["m017", "m018"], "reason": "попытка расщепить шум"}
+{"v": 1, "id": "e016", "type": "split", "refs": ["m001"], "w": 1, "shards": ["m019"], "reason": "попытка w=1"}
+{"v": 1, "id": "e017", "type": "split", "refs": ["m001"], "w": 3, "shards": ["m021", "m022", "m023"], "reason": "полное расщепление ядра"}
+{"v": 1, "id": "e018", "type": "confirmation", "refs": ["m021"], "context": "ctx-svarka", "mass_add": 3}
+{"v": 1, "id": "e019", "type": "confirmation", "refs": ["m021"], "context": "ctx-svarka", "mass_add": 3}
+{"v": 1, "id": "e020", "type": "confirmation", "refs": ["m021"], "context": "ctx-svarka", "mass_add": 3}
+{"v": 1, "id": "e021", "type": "confirmation", "refs": ["m021"], "context": "ctx-svarka", "mass_add": 3}
+{"v": 1, "id": "e022", "type": "confirmation", "refs": ["m021"], "context": "ctx-svarka", "mass_add": 3}
+{"v": 1, "id": "m003", "ts": "2026-12-22T09:00:00Z", "session": "s-d", "type": "fact", "span": {"back": 2, "fwd": 0}, "weight": "x", "status": "ring", "cycles": 0, "idle": 0, "n": 4, "mass": 0, "refs": [], "payload": {"text": "второе ядро: подбор ШИМ лечит просадку"}}
+{"v": 1, "id": "e023", "type": "confirmation", "refs": ["m003"], "context": "ctx-svarka", "mass_add": 10}
+{"v": 1, "id": "e024", "type": "confirmation", "refs": ["m003"], "context": "ctx-svarka", "mass_add": 10}
+{"v": 1, "id": "e025", "type": "confirmation", "refs": ["m003"], "context": "ctx-svarka", "mass_add": 10}
+{"v": 1, "id": "e023b", "type": "confirmation", "refs": ["m003"], "context": "ctx-svarka", "mass_add": 10}
+{"v": 1, "id": "e023c", "type": "confirmation", "refs": ["m003"], "context": "ctx-svarka", "mass_add": 10}
+{"v": 1, "id": "e026", "type": "split", "refs": ["m003"], "w": 2, "shards": ["m031", "m032"], "reason": "расщепление второго ядра"}
+{"v": 1, "id": "e027", "type": "fusion", "refs": ["m031", "m021"], "child": "m039", "trigger": {"session": "s-f", "same_session_as_split": true}, "judge": {"model": "observer", "confidence": 0.9}, "reason": "слияние в той же сессии, что расщепление — эхо"}
+{"v": 1, "id": "e028", "type": "fusion", "refs": ["m031", "m021"], "child": "m039", "trigger": {"session": "s-f", "same_session_as_split": false}, "judge": {"model": "observer", "confidence": 0.9}, "reason": "попытка слить осколки разных ядер"}
+{"v": 1, "id": "e028b", "type": "fusion", "refs": ["m031", "m032"], "child": "m040", "trigger": {"session": "s-d", "same_session_as_split": true}, "judge": {"model": "observer", "confidence": 0.9}, "reason": "слияние двух осколков одного ядра в той же сессии, что расщепление — эхо"}
+{"v": 1, "id": "e029", "type": "fusion", "refs": ["m021", "m022", "m023"], "child": "m030", "trigger": {"session": "s-f", "same_session_as_split": false}, "judge": {"model": "observer", "confidence": 0.91}, "reason": "три осколка одного ядра воссоздают исходную запись в новом окне", "foundation": "s-f"}
